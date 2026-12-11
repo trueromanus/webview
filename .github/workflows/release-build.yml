@@ -55,6 +55,8 @@ jobs:
       run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=Release -DWEBVIEW_BUILD_DOCS=OFF -DWEBVIEW_ENABLE_CLANG_FORMAT=OFF -DWEBVIEW_ENABLE_CLANG_TIDY=OFF -DWEBVIEW_STRICT_CLANG_TIDY=OFF -DWEBVIEW_BUILD_AMALGAMATION=OFF
     - name: Build
       run: cmake --build ${{github.workspace}}/build --config Release
+    - name: LS
+      run: dir ${{github.workspace}}/build
     - uses: actions/upload-artifact@v6
       with:
         name: windowsarm64
