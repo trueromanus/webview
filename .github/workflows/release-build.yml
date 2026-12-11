@@ -9,6 +9,7 @@ env:
 
 jobs:
   linux64:
+    if: false
     runs-on: ubuntu-latest
 
     steps:
@@ -26,4 +27,21 @@ jobs:
       with:
         name: linux64
         path: ${{github.workspace}}/build/core/libwebview.so
-      
+  linuxarm64:
+    runs-on: ubuntu-26.04-arm
+
+    steps:
+    - uses: actions/checkout@v6
+    - name: Install Required Packages
+      run: |
+        sudo apt-add-repository universe
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends libgtk-4-dev libwebkitgtk-6.0-dev
+    - name: Configure CMake
+      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=Release -DWEBVIEW_BUILD_DOCS=OFF -DWEBVIEW_ENABLE_CLANG_FORMAT=OFF -DWEBVIEW_ENABLE_CLANG_TIDY=OFF -DWEBVIEW_STRICT_CLANG_TIDY=OFF -DWEBVIEW_BUILD_AMALGAMATION=OFF
+    - name: Build
+      run: cmake --build ${{github.workspace}}/build --config Release
+    - uses: actions/upload-artifact@v6
+      with:
+        name: linuxarm64
+        path: ${{github.workspace}}/build/core/libwebview.so
