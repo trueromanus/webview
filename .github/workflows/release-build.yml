@@ -23,4 +23,7 @@ jobs:
     - name: Build
       run: cmake --build ${{github.workspace}}/build --config Release
     - name: LS
-      run: ls ${{github.workspace}}/build
+      run: |
+        ls ${{github.workspace}}/build
+        ls ${{github.workspace}}/build/packaging
+        ls ${{github.workspace}}/build/core
