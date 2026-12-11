@@ -8,7 +8,7 @@ env:
   BUILD_TYPE: Release
 
 jobs:
-  build:
+  linux64:
     runs-on: ubuntu-latest
 
     steps:
@@ -22,5 +22,8 @@ jobs:
       run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=Release -DWEBVIEW_BUILD_DOCS=OFF -DWEBVIEW_ENABLE_CLANG_FORMAT=OFF -DWEBVIEW_ENABLE_CLANG_TIDY=OFF -DWEBVIEW_STRICT_CLANG_TIDY=OFF -DWEBVIEW_BUILD_AMALGAMATION=OFF
     - name: Build
       run: cmake --build ${{github.workspace}}/build --config Release
-    - name: LS
-      run: ls ${{github.workspace}}/build/core
+    - uses: actions/upload-artifact@v6
+      with:
+        name: windows
+        path: ${{github.workspace}}/build/core/libwebview.so
+      
