@@ -28,6 +28,7 @@ jobs:
         name: linux64
         path: ${{github.workspace}}/build/core/libwebview.so
   linuxarm64:
+    if: false
     runs-on: ubuntu-26.04-arm
 
     steps:
@@ -45,3 +46,19 @@ jobs:
       with:
         name: linuxarm64
         path: ${{github.workspace}}/build/core/libwebview.so
+  windowsarm64:
+    runs-on: windows-11-vs2026-arm
+
+    steps:
+    - uses: actions/checkout@v6
+    - name: Configure CMake
+      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=Release -DWEBVIEW_BUILD_DOCS=OFF -DWEBVIEW_BUILD_AMALGAMATION=OFF
+    - name: Build
+      run: cmake --build ${{github.workspace}}/build --config Release
+    - uses: actions/upload-artifact@v6
+      with:
+        name: windowsarm64
+        path: ${{github.workspace}}/build/core/webview.dll
+
+
+      
