@@ -71,6 +71,7 @@ jobs:
         name: windows64
         path: ${{github.workspace}}/build/core/Release/webview.dll
   macosarm64:
+    if: false
     runs-on: macos-latest
     steps:
     - uses: actions/checkout@v6
@@ -83,7 +84,6 @@ jobs:
         name: macosarm64
         path: ${{github.workspace}}/build/core/libwebview.dylib
   macos64:
-    if: false
     runs-on: macos-26-intel
     steps:
     - uses: actions/checkout@v6
