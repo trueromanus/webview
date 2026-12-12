@@ -11,7 +11,6 @@ jobs:
   linux64:
     if: false
     runs-on: ubuntu-latest
-
     steps:
     - uses: actions/checkout@v6
     - name: Install Required Packages
@@ -30,7 +29,6 @@ jobs:
   linuxarm64:
     if: false
     runs-on: ubuntu-26.04-arm
-
     steps:
     - uses: actions/checkout@v6
     - name: Install Required Packages
@@ -47,9 +45,8 @@ jobs:
         name: linuxarm64
         path: ${{github.workspace}}/build/core/libwebview.so
   windowsarm64:
-    if: false  
+    if: false
     runs-on: windows-11-vs2026-arm
-
     steps:
     - uses: actions/checkout@v6
     - name: Configure CMake
@@ -61,8 +58,8 @@ jobs:
         name: windowsarm64
         path: ${{github.workspace}}/build/core/Release/webview.dll
   windows64:
+    if: false
     runs-on: windows-latest
-
     steps:
     - uses: actions/checkout@v6
     - name: Configure CMake
@@ -73,6 +70,11 @@ jobs:
       with:
         name: windows64
         path: ${{github.workspace}}/build/core/Release/webview.dll
-
-
-      
+  macosarm64:
+    runs-on: macos-latest
+    steps:
+    - uses: actions/checkout@v6
+    - name: Configure CMake
+      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=Release -DWEBVIEW_BUILD_DOCS=OFF -DWEBVIEW_ENABLE_CLANG_FORMAT=OFF -DWEBVIEW_ENABLE_CLANG_TIDY=OFF -DWEBVIEW_STRICT_CLANG_TIDY=OFF -DWEBVIEW_BUILD_AMALGAMATION=OFF
+    - name: Build
+      run: cmake --build ${{github.workspace}}/build --config Release
